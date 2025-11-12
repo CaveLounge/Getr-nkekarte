@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAVE – Digitale Karte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --gold:#d4af37; }
+    html { scroll-behavior:smooth; }
+    .reveal { opacity:0; transform:translateY(14px); transition:all .5s cubic-bezier(.22,1,.36,1); }
+    .reveal.in-view { opacity:1; transform:none; }
+    .text-gold { color:var(--gold); }
+    .border-gold { border-color:var(--gold); }
+    .no-scrollbar::-webkit-scrollbar { display:none; }
+
+    .btn-info {
+      width:18px; height:18px;
+      display:inline-flex; align-items:center; justify-content:center;
+      border:1px solid #ffffffcc; color:#fff;
+      border-radius:9999px; font-weight:700; font-size:11px;
+      opacity:.85; line-height:1;
+    }
+    .btn-info:hover { opacity:1; }
+
+    .price-badge {
+      color:var(--gold); border:1px solid var(--gold);
+      padding:.375rem .75rem; border-radius:.5rem;
+      font-weight:600; font-size:.875rem;
+    }
+    .card { min-height:70px; }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-zinc-200">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-black/80 backdrop-blur">
+    <div class="mx-auto max-w-3xl px-4 py-3 flex items-center gap-3">
+      <img src="Cave/CaveLogo.png" alt="CAVE" class="h-8 w-auto" />
+      <div class="text-xs text-zinc-400">Digitale Karte</div>
+    </div>
+  </header>
+
+  <!-- Großes Logo -->
+  <section class="mx-auto max-w-3xl px-4 pt-4">
+    <img src="Cave/CaveLogo.png" alt="CAVE Logo" class="mx-auto h-20 md:h-24 w-auto select-none" />
+  </section>
+
+  <!-- Navigation Chips -->
+  <nav class="mx-auto max-w-3xl px-4 pt-3 pb-1">
+    <div id="navChips" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
+  </nav>
+
+  <main class="mx-auto max-w-3xl px-4 pb-32">
+
+    <!-- Snacks -->
+    <section id="snacks" class="scroll-mt-24">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Snacks</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Nachos</span><button class="info-btn btn-info" data-info="Mais, Salz, Öl, Käsearoma (Milch)">!</button></div>
+          <span class="price-badge">8,90</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Nussmix</span><span class="price-badge">4,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Obstplatte</span><span class="price-badge">14,50</span></div>
+      </div>
+    </section>
+
+    <!-- Softdrinks -->
+    <section id="softdrinks" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Softdrinks</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Coca Cola (0,33 L)</span><button class="info-btn btn-info" data-info="Zucker, Farbstoff E150d, Phosphorsäure, Koffein">!</button></div>
+          <span class="price-badge">3,60</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Fanta (0,33 L)</span><button class="info-btn btn-info" data-info="Zucker, 3,8 % Orangensaft, Farbstoff E160a">!</button></div>
+          <span class="price-badge">3,60</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Sprite (0,33 L)</span><button class="info-btn btn-info" data-info="Zucker, Farbstoff E150d, Koffein">!</button></div>
+          <span class="price-badge">3,60</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Paulaner Spezi (0,33 L)</span><button class="info-btn btn-info" data-info="Zucker, Süßstoffe (Aspartam, Acesulfam K)">!</button></div>
+          <span class="price-badge">3,60</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Wasser klein (0,25 L)</span><span class="price-badge">2,90</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Wasser groß (0,75 L)</span><span class="price-badge">5,50</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0">
+            <div class="text-gold font-medium">Elephant Bay</div>
+            <div class="text-xs text-zinc-300 mt-0.5">Peach · Pomegranate · Lemon · Blueberry · Raspberry · Watermelon · Mango</div>
+          </div>
+          <span class="price-badge">4,20</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">RedBull</span><button class="info-btn btn-info" data-info="Taurin 0,4 %, Koffein 0,03 %, Zucker, Vitamine B">!</button></div>
+          <span class="price-badge">4,60</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">28 Black (Schwarze Dose)</span><button class="info-btn btn-info" data-info="Zero Zucker, Taurin, Koffein">!</button></div>
+          <span class="price-badge">4,60</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Moloko</span><button class="info-btn btn-info" data-info="Milch 3 %, Koffein">!</button></div>
+          <span class="price-badge">4,60</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Säfte & Schorlen -->
+    <section id="saefte" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Säfte & Schorlen</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Apfelsaft (0,30 L)</span><span class="price-badge">3,30</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Orangensaft (0,30 L)</span><span class="price-badge">3,30</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Ananassaft (0,30 L)</span><span class="price-badge">3,30</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Bananennektar (0,30 L)</span><span class="price-badge">3,30</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Maracujanektar (0,30 L)</span><span class="price-badge">3,30</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">KiBa (0,30 L)</span><span class="price-badge">3,30</span></div>
+      </div>
+    </section>
+
+    <!-- Heißgetränke -->
+    <section id="heissgetraenke" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Heißgetränke</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Espresso</span><span class="price-badge">2,90</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Kaffee</span><span class="price-badge">2,90</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Cappuccino</span><button class="info-btn btn-info" data-info="Milch, Laktose">!</button></div>
+          <span class="price-badge">3,30</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Latte Macchiato</span><button class="info-btn btn-info" data-info="Milch, Laktose">!</button></div>
+          <span class="price-badge">3,40</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Heiße Schokolade (mit Sahne)</span><button class="info-btn btn-info" data-info="Milch, Sahne, Laktose">!</button></div>
+          <span class="price-badge">4,50</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Tee (Diverse Sorten)</span><span class="price-badge">2,70</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Frischer Minze Tee</span><span class="price-badge">4,80</span></div>
+      </div>
+    </section>
+
+    <!-- Bier -->
+    <section id="bier" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Bier</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Fürstenberg (0,33 L)</div><div class="text-xs text-zinc-300 mt-0.5">Premium Pilsener · Radler</div></div>
+          <span class="price-badge">3,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Paulaner (0,33 L)</div><div class="text-xs text-zinc-300 mt-0.5">Hefe · Colaweizen</div></div>
+          <span class="price-badge">4,20</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Corona (0,33 L)</span><span class="price-badge">4,30</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Desperados (0,33 L)</span><span class="price-badge">4,80</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Heineken (0,25 L)</span><span class="price-badge">3,50</span></div>
+      </div>
+    </section>
+
+    <!-- Longdrinks -->
+    <section id="longdrinks" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Longdrinks</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Jacky Cola</span><button class="info-btn btn-info" data-info="Farbstoff E150d, Phosphorsäure, Koffein">!</button></div>
+          <span class="price-badge">6,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Jacky Bull</span><button class="info-btn btn-info" data-info="Taurin, Koffein">!</button></div>
+          <span class="price-badge">7,20</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Gin Tonic</span><button class="info-btn btn-info" data-info="Farbstoff E150d, Koffein">!</button></div>
+          <span class="price-badge">6,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Vodka – Saft</span><span class="price-badge">5,90</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Vodka Bull / Moloko</span><button class="info-btn btn-info" data-info="Taurin oder Milch + Koffein">!</button></div>
+          <span class="price-badge">6,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Jägermeister Bull</span><button class="info-btn btn-info" data-info="Taurin, Koffein, 56 Kräuter">!</button></div>
+          <span class="price-badge">7,20</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Gin Tonic</span><span class="price-badge">6,10</span></div>
+      </div>
+    </section>
+
+    <!-- Cocktails & Aperitifs -->
+    <section id="cocktails" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Cocktails & Aperitifs</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2"><span class="text-gold font-medium">Cuba Libre</span><button class="info-btn btn-info" data-info="Farbstoff E150d, Phosphorsäure, Koffein">!</button></div>
+            <div class="text-xs text-zinc-300 mt-0.5">Havana Club · Limetten · Brauner Zucker · Cola</div>
+          </div>
+          <span class="price-badge">6,70</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2"><span class="text-gold font-medium">Long Island Icetea</span><button class="info-btn btn-info" data-info="Farbstoff E150d, Koffein">!</button></div>
+            <div class="text-xs text-zinc-300 mt-0.5">Cola · Gin · Orange · Tequila · Vodka · Zitrone · Rum</div>
+          </div>
+          <span class="price-badge">8,30</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2"><span class="text-gold font-medium">Pina Colada</span><button class="info-btn btn-info" data-info="Milch, Sahne, Laktose">!</button></div>
+            <div class="text-xs text-zinc-300 mt-0.5">Ananassaft · Rum · Kokos · Sahne</div>
+          </div>
+          <span class="price-badge">7,40</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Cosmopolitan</div><div class="text-xs text-zinc-300 mt-0.5">Vodka · Cointreau · Limettensaft · Cranberrysaft</div></div>
+          <span class="price-badge">6,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Tequila Sunrise</div><div class="text-xs text-zinc-300 mt-0.5">Limettensaft · Zitrone · Orange · Tequila · Grenadine</div></div>
+          <span class="price-badge">7,50</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Caipirinha</div><div class="text-xs text-zinc-300 mt-0.5">Limettensaft · Limetten · Brauner Zucker · Pitu</div></div>
+          <span class="price-badge">7,30</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Sex on the Beach</div><div class="text-xs text-zinc-300 mt-0.5">Pfirsichlikör · Vodka · Orangensaft · Kirschsaft · Ananassaft</div></div>
+          <span class="price-badge">7,50</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Lillet Berry</div><div class="text-xs text-zinc-300 mt-0.5">Schweppes Wild Berry · Lillet</div></div>
+          <span class="price-badge">5,90</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Hugo</div><div class="text-xs text-zinc-300 mt-0.5">Holunderblütensirup · Prosecco</div></div>
+          <span class="price-badge">5,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Vino Blanco (Weißwein)</span><span class="price-badge">3,90</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Vino Rosso (Rotwein)</span><span class="price-badge">3,90</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Aperol</span><span class="price-badge">5,80</span></div>
+      </div>
+    </section>
+
+    <!-- Alkoholfreie Cocktails -->
+    <section id="alkoholfrei" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Alkoholfreie Cocktails</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Ipanema</div><div class="text-xs text-zinc-300 mt-0.5">Limetten · Rohrzucker · Maracuja · Ginger Ale</div></div>
+          <span class="price-badge">6,10</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Wild Berry Dreams</div><div class="text-xs text-zinc-300 mt-0.5">Limettensaft · Zuckersirup · Schweppes Russian Wild Berry</div></div>
+          <span class="price-badge">5,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Tutti Frutti</div><div class="text-xs text-zinc-300 mt-0.5">Zitronensaft · Maracuja · Pfirsich · Orange · Ananas · Grenadine</div></div>
+          <span class="price-badge">5,90</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Virgin Mojito</div><div class="text-xs text-zinc-300 mt-0.5">Limetten · Minze · Rohrzucker · Soda</div></div>
+          <span class="price-badge">5,80</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2"><span class="text-gold font-medium">Acai Ice Tea 28</span><button class="info-btn btn-info" data-info="Zero Zucker, Taurin, Koffein">!</button></div>
+            <div class="text-xs text-zinc-300 mt-0.5">Schwarztee · Zitrone · Zuckersirup · 28 Black</div>
+          </div>
+          <span class="price-badge">6,90</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="min-w-0"><div class="text-gold font-medium">Cave Limo</div><div class="text-xs text-zinc-300 mt-0.5">Soda · Orange · Limette · Grenadine</div></div>
+          <span class="price-badge">5,40</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shots -->
+    <section id="shots" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Shots</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Alle Shots (2 cl)</span><span class="price-badge">2,50</span></div>
+      </div>
+    </section>
+
+    <!-- Flaschen -->
+    <section id="flaschen" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Flaschen</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Vodka 0,70 L</span><span class="price-badge">75,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Vodka 1 L</span><span class="price-badge">90,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Jack Daniel’s 0,70 L</span><span class="price-badge">80,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Jack Daniel’s 1 L</span><span class="price-badge">95,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Belvedere Vodka 0,70 L</span><span class="price-badge">110,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Belvedere Vodka 1,75 L</span><span class="price-badge">220,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Belvedere Vodka 3 L</span><span class="price-badge">480,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Moët & Chandon Brut Impérial 0,75 L</span><span class="price-badge">100,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Moët & Chandon Ice Impérial 0,75 L</span><span class="price-badge">120,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Gin Mare 0,70 L</span><span class="price-badge">90,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Rotwein</span><span class="price-badge">40,00</span></div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5"><span class="text-gold font-medium">Weißwein</span><span class="price-badge">40,00</span></div>
+      </div>
+    </section>
+
+    <!-- Shisha -->
+    <section id="shisha" class="scroll-mt-24 mt-10">
+      <h2 class="reveal text-2xl md:text-3xl font-semibold text-white mb-4">Shisha</h2>
+      <div class="space-y-3">
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <span class="text-gold font-medium">Zubereitung der Shisha</span>
+          <span class="price-badge">10,00</span>
+        </div>
+
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Doppel Apfel 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Traube Minze 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Falim 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">African Queen 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Black Nana 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Love 66 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Bruderherz 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Blaulicht 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Sommer in Beirut 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Blackbox 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Night Killer 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Tingel Tangel 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Lemon Fresh 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Cold Peach 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <div class="flex items-center gap-2"><span class="text-gold font-medium">Ice Kaktus 25 g</span><button class="info-btn btn-info" data-info="Al Fakher – Glycerin, Melasse, Honig, Nikotin 0,05 %">!</button></div>
+          <span class="price-badge">4,00</span>
+        </div>
+        <div class="reveal card flex justify-between items-center bg-zinc-900/50 p-3 rounded-lg border border-white/5">
+          <span class="text-gold font-medium">Ice Bazooka</span>
+          <span class="price-badge">1,00</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal -->
+  <div id="infoModal" class="fixed inset-0 hidden z-50 items-center justify-center">
+    <div id="modalOverlay" class="absolute inset-0 bg-black/80"></div>
+    <div class="relative z-10 mx-auto w-80 max-w-[90%] rounded-xl border border-gold bg-zinc-900 p-5 text-center">
+      <h3 class="text-gold font-semibold text-lg mb-3">Zusatzstoffe</h3>
+      <p id="infoText" class="text-zinc-200 text-sm leading-relaxed"></p>
+    </div>
+  </div>
+
+  <footer class="text-center text-xs text-zinc-500 py-6">© 2025 CAVE Lounge · Digitale Karte</footer>
+
+  <script>
+    const revObs = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view') }), { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    const chips = document.getElementById('navChips');
+    document.querySelectorAll('main section[id]').forEach(sec => {
+      const b = document.createElement('button');
+      b.className = 'px-3 py-1 rounded-full border border-gold text-gold text-sm whitespace-nowrap';
+      b.textContent = sec.querySelector('h2').textContent.trim();
+      b.onclick = () => sec.scrollIntoView({ behavior: 'smooth' });
+      chips.appendChild(b);
+    });
+
+    const modal = document.getElementById('infoModal');
+    const overlay = document.getElementById('modalOverlay');
+    const infoText = document.getElementById('infoText');
+
+    function openModal(t) { infoText.textContent = t; modal.classList.remove('hidden'); modal.classList.add('flex'); }
+    function closeModal() { modal.classList.add('hidden'); modal.classList.remove('flex'); infoText.textContent = ''; }
+
+    document.querySelectorAll('.info-btn').forEach(btn => {
+      btn.addEventListener('click', e => { e.stopPropagation(); openModal(btn.dataset.info || ''); });
+    });
+    overlay.addEventListener('click', closeModal);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>

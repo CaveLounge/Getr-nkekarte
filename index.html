@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAVE – Auswahl</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --gold:#d4af37; }
+    html, body { height:100%; }
+    .border-gold { border-color:var(--gold); }
+    .ring-gold { --tw-ring-color: color-mix(in oklab, var(--gold) 60%, transparent); }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-zinc-200 flex flex-col">
+
+  <!-- Schlanke, sticky Top-Leiste -->
+  <header class="sticky top-0 z-50 h-11 border-b border-white/10 bg-black/80 backdrop-blur"></header>
+
+  <!-- Logo -->
+  <section class="mx-auto max-w-sm px-6 pt-8">
+    <img src="Cave/CaveLogo.png" alt="CAVE" class="mx-auto h-24 w-auto select-none" />
+  </section>
+
+  <!-- Icons (weiter oben) -->
+  <main class="flex-grow flex flex-col items-center px-6 pt-4 pb-12">
+    <div class="w-full max-w-[280px] space-y-5">
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/cave_vs_/" target="_blank" rel="noopener noreferrer"
+         class="group block rounded-2xl border border-white/10 bg-zinc-900/40 p-5 transition
+                hover:border-gold hover:ring-2 hover:ring-gold focus:outline-none focus:ring-2 focus:ring-gold">
+        <img src="Cave/IcoI.png" alt="Instagram" class="mx-auto h-20 w-auto sm:h-24 select-none" />
+      </a>
+
+      <!-- Getränkekarte -->
+      <a href="karte.html"
+         class="group block rounded-2xl border border-white/10 bg-zinc-900/40 p-5 transition
+                hover:border-gold hover:ring-2 hover:ring-gold focus:outline-none focus:ring-2 focus:ring-gold">
+        <img src="Cave/IcoG.png" alt="Getränkekarte" class="mx-auto h-20 w-auto sm:h-24 select-none" />
+      </a>
+
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-zinc-500 py-6">
+    © 2026 CAVE Lounge
+  </footer>
+
+</body>
+</html>
